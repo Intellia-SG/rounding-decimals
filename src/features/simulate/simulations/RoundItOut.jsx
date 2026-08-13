@@ -63,6 +63,27 @@ export default function RoundItOut({ onComplete }) {
         <span className="ns-blank">{value || '?'}</span>
       </div>
 
+      {/* ── Live feedback label ── */}
+      {(() => {
+        let feedbackColor = 'transparent';
+        let feedbackText = '';
+        if (value) {
+          const num = Number(value);
+          if (!isNaN(num) && num === setup.answer) {
+            feedbackColor = 'var(--gold)';
+            feedbackText = '✨ Perfect match!';
+          } else {
+            feedbackColor = '#ff5252';
+            feedbackText = '🤔 Keep trying!';
+          }
+        }
+        return (
+          <div style={{ fontSize: '0.95rem', fontWeight: 800, textAlign: 'center', transition: 'color 0.2s', color: feedbackColor, minHeight: '1.4em', margin: '4px 0 8px' }}>
+            {feedbackText}
+          </div>
+        );
+      })()}
+
       {/* ── Number pad (hidden after confirm) ── */}
       {!confirmed && <NumberPad value={value} onChange={setValue} onSubmit={handleSubmit} />}
 

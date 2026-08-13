@@ -80,6 +80,11 @@ export default function RoundOnTheLine({ onComplete }) {
         animated
       />
 
+      {/* ── Hint strip ── */}
+      <div style={{ fontSize: '0.9rem', fontWeight: 800, textAlign: 'center', marginBottom: 8 }}>
+        📏 Is the decimal closer to the left or right? Tap your answer!
+      </div>
+
       {/* ── Tap targets ── */}
       <div className="numberline-tap-row">
         <button

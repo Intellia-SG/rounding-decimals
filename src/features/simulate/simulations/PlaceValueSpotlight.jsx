@@ -61,6 +61,11 @@ export default function PlaceValueSpotlight({ onComplete }) {
 
       <p className="sim-instruction">Round {setup.valueDisplay} to the nearest {setup.placeLabel}!</p>
 
+      {/* ── Hint strip ── */}
+      <div style={{ fontSize: '0.9rem', fontWeight: 800, textAlign: 'center', marginBottom: 8 }}>
+        🔍 Find the deciding digit — 5 or more rounds up, less than 5 rounds down!
+      </div>
+
       {/* ── Diagram ── */}
       <PlaceValueChart whole={setup.whole} frac={setup.frac} place={setup.place} />
 
