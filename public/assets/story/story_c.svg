@@ -1,0 +1,115 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img" aria-label="Official Fun Run and School Fair Results Board showing Sam 12.2s, Leo 14.4s, Maya 14.8s, and carry-over rounding 2.974 L to 3.0 L">
+  <defs>
+    <linearGradient id="bgC" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#221254"/>
+      <stop offset="60%" stop-color="#130933"/>
+      <stop offset="100%" stop-color="#08041c"/>
+    </linearGradient>
+    <linearGradient id="boardGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1f114a"/>
+      <stop offset="100%" stop-color="#12082e"/>
+    </linearGradient>
+    <linearGradient id="goldGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#fef08a"/>
+      <stop offset="50%" stop-color="#facc15"/>
+      <stop offset="100%" stop-color="#d97706"/>
+    </linearGradient>
+    <filter id="glowC" x="-25%" y="-25%" width="150%" height="150%">
+      <feGaussianBlur stdDeviation="7" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <filter id="shadowC" x="-15%" y="-15%" width="130%" height="130%">
+      <feDropShadow dx="0" dy="10" stdDeviation="10" flood-color="#000000" flood-opacity="0.5"/>
+    </filter>
+  </defs>
+
+  <rect width="800" height="600" fill="url(#bgC)"/>
+
+  <!-- Confetti & Stars -->
+  <g opacity="0.85">
+    <circle cx="80" cy="80" r="4" fill="#facc15"/><circle cx="720" cy="95" r="4" fill="#38bdf8"/>
+    <rect x="130" y="55" width="14" height="7" rx="3" fill="#fb7185" transform="rotate(24 130 55)"/>
+    <rect x="650" y="65" width="14" height="7" rx="3" fill="#4ade80" transform="rotate(-18 650 65)"/>
+    <rect x="90" y="210" width="12" height="6" rx="3" fill="#38bdf8" transform="rotate(-30 90 210)"/>
+    <rect x="705" y="240" width="12" height="6" rx="3" fill="#facc15" transform="rotate(35 705 240)"/>
+    <circle cx="400" cy="36" r="3" fill="#fde047"/><circle cx="240" cy="48" r="2.5" fill="#c084fc"/>
+  </g>
+
+  <!-- Trophy Crest at Top -->
+  <g transform="translate(352, 24)" filter="url(#glowC)">
+    <circle cx="48" cy="48" r="42" fill="#2e1669" stroke="#facc15" stroke-width="3"/>
+    <path d="M28 30 L68 30 L62 56 Q48 70 34 56 Z" fill="url(#goldGrad)"/>
+    <rect x="43" y="60" width="10" height="14" fill="#eab308"/>
+    <rect x="33" y="72" width="30" height="8" rx="4" fill="#fbbf24"/>
+    <polygon points="48,36 51,44 59,44 53,49 55,56 48,52 41,56 43,49 37,44 45,44" fill="#ffffff" opacity="0.85"/>
+  </g>
+
+  <!-- Main Results Board -->
+  <g filter="url(#shadowC)">
+    <rect x="95" y="96" width="610" height="320" rx="28" fill="url(#boardGrad)" stroke="#a855f7" stroke-width="4"/>
+    <rect x="115" y="114" width="570" height="44" rx="14" fill="#2b1763" stroke="#facc15" stroke-width="2"/>
+    <text x="400" y="143" text-anchor="middle" fill="#fde047" font-family="Nunito, Arial, sans-serif" font-weight="900" font-size="22">OFFICIAL FUN RUN RESULTS (NEAREST TENTH)</text>
+
+    <!-- Row 1: Sam 12.2s (Fastest = 1st) -->
+    <g transform="translate(125, 174)">
+      <rect x="0" y="0" width="550" height="66" rx="16" fill="#1e293b" fill-opacity="0.7" stroke="#facc15" stroke-width="2.5"/>
+      <circle cx="38" cy="33" r="21" fill="url(#goldGrad)"/>
+      <text x="38" y="40" text-anchor="middle" fill="#1e1044" font-family="Nunito, Arial, sans-serif" font-weight="900" font-size="22">1</text>
+      <text x="80" y="41" fill="#ffffff" font-family="Nunito, Arial, sans-serif" font-weight="900" font-size="24">Sam</text>
+      <text x="275" y="40" text-anchor="middle" fill="#94a3b8" font-family="monospace" font-weight="700" font-size="18">12.24 s  →</text>
+      <rect x="385" y="11" width="145" height="44" rx="12" fill="#064e3b" stroke="#4ade80" stroke-width="2"/>
+      <text x="457" y="41" text-anchor="middle" fill="#6ee7b7" font-family="Nunito, Arial, sans-serif" font-weight="900" font-size="25">12.2 s ✓</text>
+    </g>
+
+    <!-- Row 2: Leo 14.4s -->
+    <g transform="translate(125, 252)">
+      <rect x="0" y="0" width="550" height="66" rx="16" fill="#1e293b" fill-opacity="0.55" stroke="#cbd5e1" stroke-width="2"/>
+      <circle cx="38" cy="33" r="21" fill="#cbd5e1"/>
+      <text x="38" y="40" text-anchor="middle" fill="#1e1044" font-family="Nunito, Arial, sans-serif" font-weight="900" font-size="22">2</text>
+      <text x="80" y="41" fill="#ffffff" font-family="Nunito, Arial, sans-serif" font-weight="900" font-size="24">Leo</text>
+      <text x="275" y="40" text-anchor="middle" fill="#94a3b8" font-family="monospace" font-weight="700" font-size="18">14.368 s →</text>
+      <rect x="385" y="11" width="145" height="44" rx="12" fill="#064e3b" stroke="#4ade80" stroke-width="2"/>
+      <text x="457" y="41" text-anchor="middle" fill="#6ee7b7" font-family="Nunito, Arial, sans-serif" font-weight="900" font-size="25">14.4 s ✓</text>
+    </g>
+
+    <!-- Row 3: Maya 14.8s -->
+    <g transform="translate(125, 330)">
+      <rect x="0" y="0" width="550" height="66" rx="16" fill="#1e293b" fill-opacity="0.55" stroke="#f59e0b" stroke-width="2"/>
+      <circle cx="38" cy="33" r="21" fill="#d97706"/>
+      <text x="38" y="40" text-anchor="middle" fill="#ffffff" font-family="Nunito, Arial, sans-serif" font-weight="900" font-size="22">3</text>
+      <text x="80" y="41" fill="#ffffff" font-family="Nunito, Arial, sans-serif" font-weight="900" font-size="24">Maya</text>
+      <text x="275" y="40" text-anchor="middle" fill="#94a3b8" font-family="monospace" font-weight="700" font-size="18">14.82 s  →</text>
+      <rect x="385" y="11" width="145" height="44" rx="12" fill="#064e3b" stroke="#4ade80" stroke-width="2"/>
+      <text x="457" y="41" text-anchor="middle" fill="#6ee7b7" font-family="Nunito, Arial, sans-serif" font-weight="900" font-size="25">14.8 s ✓</text>
+    </g>
+  </g>
+
+  <!-- Bottom Carry-Over 9s Callout Card -->
+  <g transform="translate(115, 438)" filter="url(#shadowC)">
+    <rect x="0" y="0" width="570" height="124" rx="22" fill="#1a0d40" stroke="#38bdf8" stroke-width="3"/>
+    <text x="285" y="34" text-anchor="middle" fill="#7dd3fc" font-family="Nunito, Arial, sans-serif" font-weight="900" font-size="17">TRICKY 9 CARRY-OVER AT THE HYDRATION STATION</text>
+
+    <!-- 2.974 -> 3.0 -->
+    <rect x="36" y="50" width="160" height="54" rx="14" fill="#2e1669" stroke="#a855f7" stroke-width="2"/>
+    <text x="116" y="86" text-anchor="middle" fill="#ffffff" font-family="monospace" font-weight="900" font-size="28">2.974 L</text>
+
+    <!-- Carry arrow -->
+    <path d="M210 77 L270 77" stroke="#facc15" stroke-width="5" stroke-linecap="round"/>
+    <polygon points="266,68 282,77 266,86" fill="#facc15"/>
+    <text x="243" y="64" text-anchor="middle" fill="#fde047" font-family="Nunito, Arial, sans-serif" font-weight="900" font-size="13">9 → 10!</text>
+
+    <rect x="292" y="50" width="150" height="54" rx="14" fill="#064e3b" stroke="#4ade80" stroke-width="3" filter="url(#glowC)"/>
+    <text x="367" y="86" text-anchor="middle" fill="#6ee7b7" font-family="monospace" font-weight="900" font-size="30">3.0 L</text>
+
+    <!-- Ollie Cheer Badge -->
+    <g transform="translate(465, 42)">
+      <ellipse cx="42" cy="40" rx="26" ry="28" fill="#f59e0b"/>
+      <ellipse cx="42" cy="46" rx="15" ry="18" fill="#fde68a"/>
+      <circle cx="33" cy="30" r="9" fill="#fff" stroke="#78350f" stroke-width="2"/>
+      <circle cx="51" cy="30" r="9" fill="#fff" stroke="#78350f" stroke-width="2"/>
+      <circle cx="33" cy="30" r="4" fill="#0f172a"/><circle cx="51" cy="30" r="4" fill="#0f172a"/>
+      <polygon points="42,35 37,42 47,42" fill="#ea580c"/>
+      <polygon points="20,14 42,4 64,14 42,22" fill="#7c3aed" stroke="#facc15" stroke-width="1.5"/>
+    </g>
+  </g>
+</svg>

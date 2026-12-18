@@ -1,5 +1,5 @@
 // src/core/questions/questionBank.js
-// Procedural question generator — 100 questions, 10 types, 10 worlds
+// Procedural question generator — 100 questions, 10 types, 10 worlds (Grade 5)
 import { BADGES } from '../../config/worlds.config.js';
 import {
   randInt, shuffleArray, makeDecimal, decimalValue, decimalDisplay,
@@ -9,33 +9,30 @@ import {
 
 function pick(arr) { return arr[Math.floor(Math.random() * arr.length)]; }
 
-// Decide how many decimal digits to generate and which place to round to,
-// based on difficulty. Mirrors the reference's diff-scaled number ranges.
 function setupForDiff(diff) {
-  if (diff === 1) return { fracDigits: 1, place: 0 };                     // e.g. 8.6 → nearest whole
+  if (diff === 1) return { fracDigits: 1, place: 0 };
   if (diff === 2) return Math.random() > 0.5
-    ? { fracDigits: 2, place: 0 }                                         // e.g. 6.48 → nearest whole
-    : { fracDigits: 2, place: 1 };                                        // e.g. 6.48 → nearest tenth
+    ? { fracDigits: 2, place: 0 }
+    : { fracDigits: 2, place: 1 };
   return Math.random() > 0.5
-    ? { fracDigits: 3, place: 1 }                                         // e.g. 14.368 → nearest tenth
-    : { fracDigits: 3, place: 2 };                                        // e.g. 14.368 → nearest hundredth
+    ? { fracDigits: 3, place: 1 }
+    : { fracDigits: 3, place: 2 };
 }
 
 function wholeRangeForDiff(diff) {
   return diff === 1 ? [1, 20] : [1, 99];
 }
 
-const englishNames = ['Emma', 'James', 'Oliver', 'Sophie', 'Lucas', 'Mia', 'Noah',
-  'Ava', 'Ethan', 'Grace', 'Henry', 'Lily', 'Jack', 'Chloe', 'Ryan', 'Ella'];
+const studentNames = ['Maya', 'Leo', 'Sam', 'Lily', 'Emma', 'Noah', 'Ava', 'Lucas', 'Chloe', 'Ethan'];
 
 const contexts = [
-  { subject: 'plant height',    unit: 'cm',      emoji: '🌱' },
-  { subject: 'race time',       unit: 'seconds', emoji: '🏃' },
-  { subject: 'lemonade poured', unit: 'litres',  emoji: '🍋' },
-  { subject: 'backpack weight', unit: 'kg',      emoji: '🎒' },
-  { subject: 'book price',      unit: 'dollars', emoji: '📚' },
-  { subject: 'pencil length',   unit: 'cm',      emoji: '✏️' },
-  { subject: 'rainfall',        unit: 'cm',      emoji: '🌧️' },
+  { subject: 'Fun Run sprint time', unit: 'seconds', emoji: '🏃' },
+  { subject: 'apple basket weight', unit: 'kg',      emoji: '🍎' },
+  { subject: 'lemonade pitcher',    unit: 'litres',  emoji: '🍋' },
+  { subject: 'storybook price',     unit: 'dollars', emoji: '📚' },
+  { subject: 'craft ribbon length', unit: 'cm',      emoji: '🎀' },
+  { subject: 'hydration tank',      unit: 'litres',  emoji: '💧' },
+  { subject: 'rainfall gauge',      unit: 'cm',      emoji: '🌧️' },
 ];
 
 // Q1: Number line diagram — round the marked value
@@ -94,11 +91,12 @@ function genQ3(id, diff) {
   return {
     id, type: 'place_value_picture', world: 0, difficulty: diff,
     whole: d.whole, frac: d.frac, place, value: decimalValue(d), display: rounded.display,
+    showTarget: true, showDecider: true,
     questionText: `Look at the place-value chart. Round ${decimalDisplay(d)} to the nearest ${placeLabel}.`,
     visual: 'placevalue',
-    hint1: `The gold box is the ${placeLabel} place. Check the digit right next to it.`,
+    hint1: `The gold box is the ${placeLabel} place. Check the blue decider digit right next to it.`,
     hint2: `That digit is ${rounded.decidingDigit} — ${rounded.roundUp ? '5 or more means round up' : 'less than 5 means round down'}.`,
-    explanation: `${decimalDisplay(d)} rounds to ${rounded.display}.`,
+    explanation: `The deciding digit is ${rounded.decidingDigit}, so ${decimalDisplay(d)} rounds to ${rounded.display}.`,
     options: roundingOptions(rounded.display, place, [bounds.lowerDisplay, bounds.upperDisplay]),
     correctAnswer: rounded.display,
   };
@@ -114,13 +112,13 @@ function genQ4(id, diff) {
   const value = decimalValue(d);
   const position = positionBetween(value, bounds.lowerValue, bounds.upperValue);
   const placeLabel = PLACE_NAMES[place];
-  const name = pick(englishNames);
+  const name = pick(studentNames);
   const c = pick(contexts);
   return {
     id, type: 'word_problem', world: 0, difficulty: diff,
     whole: d.whole, frac: d.frac, place, value, display: rounded.display,
     lowerDisplay: bounds.lowerDisplay, upperDisplay: bounds.upperDisplay, position,
-    questionText: `${name} measured the ${c.subject} at ${decimalDisplay(d)} ${c.unit}. Round it to the nearest ${placeLabel}.`,
+    questionText: `${name} recorded the ${c.subject} as ${decimalDisplay(d)} ${c.unit}. Round it to the nearest ${placeLabel}.`,
     visual: 'numberline', itemEmoji: c.emoji, characterName: name,
     hint1: `Find where ${decimalDisplay(d)} sits between ${bounds.lowerDisplay} and ${bounds.upperDisplay}.`,
     hint2: `Look at the digit right after the ${placeLabel} place — it's ${rounded.decidingDigit}.`,
@@ -130,7 +128,7 @@ function genQ4(id, diff) {
   };
 }
 
-// Q5: Rounding rule link — connects the "5 or more" rule to the result
+// Q5: Rounding rule link
 function genQ5(id, diff) {
   const { fracDigits, place } = setupForDiff(diff);
   const [min, max] = wholeRangeForDiff(diff);
@@ -160,7 +158,7 @@ function genQ6(id, diff) {
   const rounded = roundDecimal(d, place);
   const bounds = boundsForPlace(d, place);
   const isTrue = Math.random() > 0.5;
-  const wrongDisplay = rounded.roundUp ? bounds.lowerDisplay : bounds.upperDisplay; // classic student slip
+  const wrongDisplay = rounded.roundUp ? bounds.lowerDisplay : bounds.upperDisplay;
   const shownDisplay = isTrue ? rounded.display : wrongDisplay;
   const placeLabel = PLACE_NAMES[place];
   return {
@@ -176,7 +174,7 @@ function genQ6(id, diff) {
   };
 }
 
-// Q7: Match the number line — pick the diagram with the value in the right spot
+// Q7: Match the number line
 function genQ7(id, diff) {
   const { fracDigits, place } = setupForDiff(diff);
   const [min, max] = wholeRangeForDiff(diff);
@@ -185,20 +183,29 @@ function genQ7(id, diff) {
   const bounds = boundsForPlace(d, place);
   const correctPos = positionBetween(decimalValue(d), bounds.lowerValue, bounds.upperValue);
 
-  const candidates = shuffleArray([0.08, 0.22, 0.38, 0.62, 0.78, 0.92]);
+  const candidates = shuffleArray([0.08, 0.22, 0.36, 0.64, 0.78, 0.92]);
   const wrongPositions = [];
   for (const c of candidates) {
     if (wrongPositions.length >= 3) break;
-    if (Math.abs(c - correctPos) > 0.12) wrongPositions.push(c);
+    if (Math.abs(c - correctPos) >= 0.16 && wrongPositions.every((w) => Math.abs(w - c) >= 0.12)) {
+      wrongPositions.push(c);
+    }
   }
-  while (wrongPositions.length < 3) wrongPositions.push(Math.random());
+  const fallbackPool = [0.1, 0.3, 0.7, 0.9];
+  for (const f of fallbackPool) {
+    if (wrongPositions.length >= 3) break;
+    if (Math.abs(f - correctPos) >= 0.14 && wrongPositions.every((w) => Math.abs(w - f) >= 0.12)) {
+      wrongPositions.push(f);
+    }
+  }
 
   const raw = shuffleArray([
     { pos: correctPos, isCorrect: true },
-    { pos: wrongPositions[0], isCorrect: false },
-    { pos: wrongPositions[1], isCorrect: false },
-    { pos: wrongPositions[2], isCorrect: false },
+    { pos: wrongPositions[0] ?? 0.12, isCorrect: false },
+    { pos: wrongPositions[1] ?? 0.35, isCorrect: false },
+    { pos: wrongPositions[2] ?? 0.88, isCorrect: false },
   ]);
+
   const matchOptions = raw.map((o, i) => ({
     key: `nl_${i}_${o.pos.toFixed(3)}`,
     position: o.pos,
@@ -216,14 +223,14 @@ function genQ7(id, diff) {
     visual: 'match_numberline',
     matchOptions,
     hint1: `${decimalDisplay(d)} is closer to ${rounded.display}.`,
-    hint2: `Picture exactly where ${decimalDisplay(d)} sits between ${bounds.lowerDisplay} and ${bounds.upperDisplay}.`,
-    explanation: `${decimalDisplay(d)} sits closer to ${rounded.display} on the number line.`,
+    hint2: `Picture where ${decimalDisplay(d)} sits between ${bounds.lowerDisplay} and ${bounds.upperDisplay} (halfway is 0.5 of the bar).`,
+    explanation: `${decimalDisplay(d)} sits at ${Math.round(correctPos * 100)}% across the bar, closer to ${rounded.display}.`,
     options: matchOptions.map((o) => o.key),
     correctAnswer: correctOpt,
   };
 }
 
-// Q8: Find the original number (reverse) — which one rounds to the target?
+// Q8: Find the original number — distractors share nearby whole/decimal values
 function genQ8(id, diff) {
   const { fracDigits, place } = setupForDiff(diff);
   const [min, max] = wholeRangeForDiff(diff);
@@ -234,9 +241,10 @@ function genQ8(id, diff) {
 
   const distractors = new Set();
   let guard = 0;
-  while (distractors.size < 3 && guard < 60) {
+  while (distractors.size < 3 && guard < 80) {
     guard++;
-    const cand = makeDecimal(fracDigits, 1, 99);
+    const nearWhole = Math.max(1, d.whole + randInt(-1, 1));
+    const cand = makeDecimal(fracDigits, nearWhole, nearWhole);
     const candStr = decimalDisplay(cand);
     if (candStr === correctStr) continue;
     if (roundDecimal(cand, place).display === rounded.display) continue;
@@ -262,26 +270,29 @@ function genQ8(id, diff) {
   };
 }
 
-// Q9: Harder rounding (extension) — thousandths place, edge-case carrying through 9s
+// Q9: Carry-over 9s & hundredths extension
 function genQ9(id, diff) {
-  const place = 2;
-  const forceCarry = Math.random() > 0.4;
+  const place = diff === 1 ? 1 : 2;
+  const forceCarry = Math.random() > 0.35;
   let d;
   if (forceCarry) {
-    d = { whole: randInt(1, 49), frac: `${randInt(0, 9)}9${randInt(5, 9)}` };
+    d = place === 1
+      ? { whole: randInt(1, 30), frac: `9${randInt(5, 9)}` }
+      : { whole: randInt(1, 49), frac: `${randInt(0, 9)}9${randInt(5, 9)}` };
   } else {
-    d = makeDecimal(3, 1, 99);
+    d = makeDecimal(place + 1, 1, 99);
   }
   const rounded = roundDecimal(d, place);
   const bounds = boundsForPlace(d, place);
+  const placeLabel = PLACE_NAMES[place];
   return {
     id, type: 'harder_rounding', world: 0, difficulty: diff,
     whole: d.whole, frac: d.frac, place, value: decimalValue(d), display: rounded.display,
-    questionText: `${decimalDisplay(d)} rounded to the nearest hundredth = ___`,
+    questionText: `${decimalDisplay(d)} rounded to the nearest ${placeLabel} = ___`,
     visual: 'sentence',
-    hint1: `Look at the thousandths digit — it's ${rounded.decidingDigit}.`,
+    hint1: `Look at the digit after the ${placeLabel} place — it's ${rounded.decidingDigit}.`,
     hint2: rounded.roundUp
-      ? `${rounded.decidingDigit} is 5 or more, so round up${forceCarry ? ' — watch the 9s carry over!' : '.'}`
+      ? `${rounded.decidingDigit} is 5 or more, so round up${forceCarry ? ' — watch the 9 carry over!' : '.'}`
       : `${rounded.decidingDigit} is less than 5, so round down.`,
     explanation: `${decimalDisplay(d)} rounds to ${rounded.display}.`,
     options: roundingOptions(rounded.display, place, [bounds.lowerDisplay, bounds.upperDisplay]),
@@ -289,22 +300,22 @@ function genQ9(id, diff) {
   };
 }
 
-// Q10: Find the place-value digit (foundational skill for rounding)
+// Q10: Find the place-value digit (WITHOUT giving away the answer via gold highlight!)
 function genQ10(id, diff) {
   const digitsNeeded = diff === 1 ? 1 : diff === 2 ? 2 : 3;
   const d = makeDecimal(digitsNeeded, 1, 99);
-  const askOptions = diff === 1 ? ['tenths'] : diff === 2 ? ['tenths', 'hundredths'] : ['hundredths', 'thousandths'];
+  const askOptions = diff === 1 ? ['tenths'] : diff === 2 ? ['tenths', 'hundredths'] : ['tenths', 'hundredths', 'thousandths'];
   const ask = pick(askOptions);
   const placeIndex = { tenths: 1, hundredths: 2, thousandths: 3 }[ask];
-  const correctDigit = Number(d.frac[placeIndex - 1] ?? 0);
+  const correctDigit = String(d.frac[placeIndex - 1] ?? 0);
   return {
     id, type: 'find_place_digit', world: 0, difficulty: diff,
-    whole: d.whole, frac: d.frac, place: placeIndex, value: decimalValue(d), display: String(correctDigit),
-    showDecider: false,
+    whole: d.whole, frac: d.frac, place: placeIndex, value: decimalValue(d), display: correctDigit,
+    showTarget: false, showDecider: false,
     questionText: `In ${decimalDisplay(d)}, what digit is in the ${ask} place?`,
     visual: 'placevalue',
-    hint1: `Count the places after the decimal point: tenths, then hundredths, then thousandths.`,
-    hint2: `The ${ask} digit in ${decimalDisplay(d)} is ${correctDigit}.`,
+    hint1: `Count places to the right of the decimal point: 1st = tenths, 2nd = hundredths, 3rd = thousandths.`,
+    hint2: `Look under the "${ask}" column in the chart.`,
     explanation: `In ${decimalDisplay(d)}, the ${ask} digit is ${correctDigit}. Knowing each place is the first step to rounding!`,
     options: digitOptions(correctDigit),
     correctAnswer: correctDigit,
@@ -338,20 +349,21 @@ export function generateSessionQuestions() {
 }
 
 export const BADGE_TESTS = {
-  first_round:      (s) => s.totalScore > 0,
-  hot_streak:       (s) => s.maxStreak >= 5,
-  line_star:        (s) => s.simulateDone,
-  rounding_master:  (s) => s.totalQuestions > 0 && s.totalScore / s.totalQuestions >= 0.8,
-  perfect_round:    (s) => s.worldResults.some((w) => w && w.correct === w.total),
-  boss_slayer:      (s) => s.bossWon,
-  full_journey:     (s) => s.reflectDone,
+  first_round:      (s) => s.totalCorrect > 0,
+  hot_streak:       (s) => s.bestStreak >= 5,
+  line_star:        (s) => (s.simCompleted || []).filter(Boolean).length >= 3,
+  rounding_master:  (s) => s.totalAnswered >= 10 && s.totalCorrect / s.totalAnswered >= 0.8,
+  perfect_round:    (s) => (s.worldResults || []).some((stars) => stars === 3),
+  boss_slayer:      (s) => (s.bossesDefeated || 0) > 0,
+  full_journey:     (s) => Boolean(s.journeyComplete),
 };
 
 export function checkBadges(sessionState) {
-  return BADGES.filter((b) => (BADGE_TESTS[b.id] ? BADGE_TESTS[b.id](sessionState) : false));
+  const existing = new Set(sessionState.badges || []);
+  return BADGES.filter((b) => !existing.has(b.id) && (BADGE_TESTS[b.id] ? BADGE_TESTS[b.id](sessionState) : false));
 }
 
-export function scoreAnswer({ isCorrect, isFirstTry, streak }) {
+export function scoreAnswer({ isCorrect, isFirstTry = true, streak = 0 }) {
   if (!isCorrect) return { xp: 0, newStreak: 0 };
   let xp = isFirstTry ? 10 : 5;
   const newStreak = streak + 1;
@@ -368,5 +380,5 @@ export function calcStars(correctCount, totalCount = 10) {
 }
 
 export function isWorldUnlocked() {
-  return true; // direct phase/world switching is allowed throughout
+  return true;
 }

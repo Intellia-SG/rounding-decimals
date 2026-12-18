@@ -1,38 +1,50 @@
 // src/features/story/storyScripts/slides.js
-//
-// All 4 story slides for "Leo's Fun Run Time".
+// Exactly 3 sections (A, B, C) aligned 1-to-1 with Simulation Stations A, B, C.
 
-export const STORY_SLIDES = [
+export const STORY_PANELS = [
   {
-    title: "Leo's Fun Run Time 🏃",
-    text: "Leo just finished the school Fun Run! The stopwatch shows his time: 14.368 seconds — that's a lot of digits! Maya wants to write his time on the results board in a way that's easy to read. Maya wonders... how can we simplify this number without changing what it really means?",
-    highlight: "🤔  How can we simplify 14.368 seconds?",
-    answer: null,
-    narrationIdx: 0,
-    img: '/assets/story/1.png'
+    panel: 1,
+    letter: 'A',
+    subtitle: 'Part A · Number Line Benchmarks',
+    title: 'Fun Run Finish Line: Between Two Benchmarks',
+    text: "Leo just sprinted across the School Fun Run finish line! Maya's digital stopwatch reads 14.368 seconds — that's a lot of digits for the giant results board. To round 14.368 to the nearest tenth, Maya places it on a zoomed-in number line between 14.3 and 14.4. Because 14.368 sits past the halfway mark (14.35), it is closer to 14.4 seconds!",
+    highlight: 'Rounding on a number line means picking the closest friendly benchmark.',
+    character: 'Maya',
+    characterEmoji: '👧',
+    image: '/assets/story/story_a.png',
+    imageAlt: 'Leo crossing the Fun Run finish line while Maya holds a stopwatch reading 14.368 seconds',
+    imageBg: '#2d1b6b',
+    imageEmoji: '🏃',
+    bubble: '14.368 s sits between 14.3 and 14.4 — which flag is Leo closer to?',
   },
   {
-    title: "Rounding to the Rescue! 🎯",
-    text: "\"We can round it!\" says Maya. Rounding means finding the closest friendly number — a whole number, a tenth, or a hundredth — instead of using every single digit. The number stays close to the real value, just simpler to read and compare.",
-    highlight: "🎯  Rounding = finding the closest simple number!",
-    answer: null,
-    narrationIdx: 1,
-    img: '/assets/story/2.png'
+    panel: 2,
+    letter: 'B',
+    subtitle: 'Part B · Place Value Spotlight',
+    title: 'School Fair Stall: The Deciding Digit Rule',
+    text: 'After the race, Maya, Leo, and Ollie run the School Fair Snack & Science Booth! The scale weighs an apple basket at 3.462 kg, and a lemonade jug holds 2.748 L. Leo teaches a quick shortcut: underline your target place, then spotlight the deciding digit right next door! If the deciding digit is 5 or more, round up. If it is less than 5, round down.',
+    highlight: '5 or more → Round UP!   4 or less → Round DOWN!',
+    character: 'Leo',
+    characterEmoji: '👦',
+    image: '/assets/story/story_b.svg',
+    imageAlt: 'School Fair booth showing apples 3.462 kg, lemonade 2.748 L, and Place Value Spotlight highlighting 6 in 3.462',
+    imageBg: '#1a0f4e',
+    imageEmoji: '🍎',
+    bubble: 'In 3.462 kg, look at the 6 after tenths: 6 is 5 or more, so round up to 3.5 kg!',
   },
   {
-    title: "The Rounding Rule 🔍",
-    text: "Leo explained the rule: \"Look at the digit right after the place you're rounding to. If it's 5 or more, round up. If it's less than 5, round down.\" For 14.368 rounded to the nearest tenth, we look at the hundredths digit — 6. Since 6 is 5 or more, we round up to 14.4!",
-    highlight: "🔍  5 or more, round up. Less than 5, round down!",
-    answer: "Remember: find the place, look at the next digit, then round up or down!",
-    narrationIdx: 2,
-    img: '/assets/story/3.png'
-  },
-  {
-    title: "Ready to Round! 🚀",
-    text: "Maya and Leo posted every runner's time on the board — rounded and easy to read! \"Now let's practice rounding all kinds of decimals,\" said Leo. \"Are you ready?\"",
-    highlight: "🚀  Rounding decimals — here we come!",
-    answer: null,
-    narrationIdx: 3,
-    img: '/assets/story/4.png'
+    panel: 3,
+    letter: 'C',
+    subtitle: 'Part C · Tricky 9s & Official Audit',
+    title: 'Official Results Desk: Carry-Over 9s & Truth Check',
+    text: "Now it's time to publish the Official Fun Run & Fair Results Board! Most numbers round smoothly: Sam's 12.24 s → 12.2 s, Leo's 14.368 s → 14.4 s, and Maya's 14.82 s → 14.8 s. But watch out for tricky 9s! When the hydration tank reads 2.974 L and we round to the nearest tenth, 7 tells 9 to round up to 10 tenths — carrying 1 into the ones place to make 3.0 L!",
+    highlight: 'Watch out for 9s: rounding up a 9 carries 1 into the next place to the left!',
+    character: 'Ollie the Owl',
+    characterEmoji: '🦉',
+    image: '/assets/story/story_c.svg',
+    imageAlt: 'Official Fun Run scoreboard and carry-over 9 example 2.974 L rounding to 3.0 L with Ollie the Owl',
+    imageBg: '#0d0a2e',
+    imageEmoji: '🏆',
+    bubble: 'Even when a 9 carries over, our rounded number stays super close to the real value!',
   },
 ];

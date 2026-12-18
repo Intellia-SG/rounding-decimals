@@ -1,0 +1,161 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img" aria-label="School Fair Stall showing digital scale 3.462 kg, lemonade 2.748 L, and Place Value Spotlight rounding 3.462 to 3.5">
+  <defs>
+    <linearGradient id="bgB" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1f1147"/>
+      <stop offset="55%" stop-color="#140933"/>
+      <stop offset="100%" stop-color="#0b0520"/>
+    </linearGradient>
+    <linearGradient id="woodCounter" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#9a5b2c"/>
+      <stop offset="100%" stop-color="#5c3114"/>
+    </linearGradient>
+    <linearGradient id="awningRed" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fb7185"/>
+      <stop offset="100%" stop-color="#be123c"/>
+    </linearGradient>
+    <linearGradient id="awningGold" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fde047"/>
+      <stop offset="100%" stop-color="#d97706"/>
+    </linearGradient>
+    <linearGradient id="lemonGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fef08a"/>
+      <stop offset="100%" stop-color="#eab308"/>
+    </linearGradient>
+    <filter id="glowGold" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="6" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <filter id="glowCyan" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="6" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <filter id="shadow" x="-15%" y="-15%" width="130%" height="130%">
+      <feDropShadow dx="0" dy="8" stdDeviation="8" flood-color="#000000" flood-opacity="0.45"/>
+    </filter>
+  </defs>
+
+  <!-- Night Sky -->
+  <rect width="800" height="600" fill="url(#bgB)"/>
+  <!-- Stars -->
+  <g fill="#fef08a" opacity="0.85">
+    <circle cx="70" cy="70" r="2.5"/><circle cx="145" cy="45" r="2"/><circle cx="260" cy="60" r="3"/>
+    <circle cx="520" cy="52" r="2.5"/><circle cx="640" cy="75" r="3"/><circle cx="740" cy="48" r="2"/>
+    <circle cx="720" cy="145" r="2.5"/><circle cx="55" cy="175" r="2"/><circle cx="410" cy="36" r="2.5"/>
+  </g>
+
+  <!-- Booth Frame & Awning -->
+  <rect x="75" y="110" width="18" height="330" rx="6" fill="#7c4722"/>
+  <rect x="707" y="110" width="18" height="330" rx="6" fill="#7c4722"/>
+  <rect x="65" y="100" width="670" height="22" rx="10" fill="#5c3114"/>
+  <!-- Striped Awning -->
+  <g filter="url(#shadow)">
+    <path d="M55 95 L745 95 L765 162 L35 162 Z" fill="#2e1065"/>
+    <rect x="55" y="95" width="85" height="67" rx="8" fill="url(#awningRed)"/>
+    <rect x="140" y="95" width="85" height="67" rx="8" fill="url(#awningGold)"/>
+    <rect x="225" y="95" width="85" height="67" rx="8" fill="url(#awningRed)"/>
+    <rect x="310" y="95" width="85" height="67" rx="8" fill="url(#awningGold)"/>
+    <rect x="395" y="95" width="85" height="67" rx="8" fill="url(#awningRed)"/>
+    <rect x="480" y="95" width="85" height="67" rx="8" fill="url(#awningGold)"/>
+    <rect x="565" y="95" width="85" height="67" rx="8" fill="url(#awningRed)"/>
+    <rect x="650" y="95" width="95" height="67" rx="8" fill="url(#awningGold)"/>
+  </g>
+
+  <!-- Banner Sign -->
+  <rect x="215" y="42" width="370" height="46" rx="23" fill="#1e1044" stroke="#facc15" stroke-width="3" filter="url(#shadow)"/>
+  <text x="400" y="72" text-anchor="middle" fill="#fde047" font-family="Nunito, Arial, sans-serif" font-weight="900" font-size="22">SCHOOL FAIR &amp; SNACK BOOTH</text>
+
+  <!-- String Lights -->
+  <path d="M90 165 Q240 198 400 168 Q560 198 710 165" fill="none" stroke="#a78bfa" stroke-width="2.5"/>
+  <g filter="url(#glowGold)">
+    <circle cx="150" cy="180" r="7" fill="#fef08a"/><circle cx="240" cy="186" r="7" fill="#38bdf8"/>
+    <circle cx="330" cy="177" r="7" fill="#fef08a"/><circle cx="470" cy="177" r="7" fill="#38bdf8"/>
+    <circle cx="560" cy="186" r="7" fill="#fef08a"/><circle cx="650" cy="180" r="7" fill="#4ade80"/>
+  </g>
+
+  <!-- Spotlight Hologram Card in Center -->
+  <g filter="url(#shadow)">
+    <rect x="145" y="196" width="510" height="175" rx="24" fill="#160b38" fill-opacity="0.94" stroke="#38bdf8" stroke-width="3"/>
+    <text x="400" y="228" text-anchor="middle" fill="#7dd3fc" font-family="Nunito, Arial, sans-serif" font-weight="900" font-size="18">PLACE VALUE SPOTLIGHT · NEAREST TENTH</text>
+
+    <!-- Digit Boxes: 3 . 4 6 2 -->
+    <g transform="translate(185, 245)">
+      <rect x="0" y="0" width="66" height="68" rx="14" fill="#251552" stroke="#ffffff33" stroke-width="2"/>
+      <text x="33" y="47" text-anchor="middle" fill="#ffffff" font-family="Nunito, Arial, sans-serif" font-weight="900" font-size="38">3</text>
+      <text x="33" y="88" text-anchor="middle" fill="#cbd5e1" font-family="Nunito, Arial, sans-serif" font-weight="800" font-size="13">ONES</text>
+
+      <circle cx="84" cy="48" r="5.5" fill="#facc15"/>
+
+      <!-- Target Tenth: 4 -->
+      <rect x="102" y="0" width="66" height="68" rx="14" fill="#78350f" stroke="#facc15" stroke-width="3.5" filter="url(#glowGold)"/>
+      <text x="135" y="47" text-anchor="middle" fill="#fef08a" font-family="Nunito, Arial, sans-serif" font-weight="900" font-size="38">4</text>
+      <text x="135" y="88" text-anchor="middle" fill="#fde047" font-family="Nunito, Arial, sans-serif" font-weight="900" font-size="13">TENTHS</text>
+
+      <!-- Decider Hundredth: 6 -->
+      <rect x="184" y="0" width="66" height="68" rx="14" fill="#0c4a6e" stroke="#38bdf8" stroke-width="3.5" filter="url(#glowCyan)"/>
+      <text x="217" y="47" text-anchor="middle" fill="#e0f2fe" font-family="Nunito, Arial, sans-serif" font-weight="900" font-size="38">6</text>
+      <text x="217" y="88" text-anchor="middle" fill="#38bdf8" font-family="Nunito, Arial, sans-serif" font-weight="900" font-size="13">DECIDER!</text>
+
+      <!-- Thousandth: 2 -->
+      <rect x="266" y="0" width="66" height="68" rx="14" fill="#251552" stroke="#ffffff22" stroke-width="2" opacity="0.7"/>
+      <text x="299" y="47" text-anchor="middle" fill="#94a3b8" font-family="Nunito, Arial, sans-serif" font-weight="900" font-size="38">2</text>
+      <text x="299" y="88" text-anchor="middle" fill="#64748b" font-family="Nunito, Arial, sans-serif" font-weight="800" font-size="12">THOUS.</text>
+
+      <!-- Result Pill -->
+      <path d="M348 34 L374 34" stroke="#4ade80" stroke-width="4" stroke-linecap="round"/>
+      <polygon points="372,26 386,34 372,42" fill="#4ade80"/>
+      <rect x="394" y="8" width="108" height="52" rx="16" fill="#064e3b" stroke="#4ade80" stroke-width="3"/>
+      <text x="448" y="42" text-anchor="middle" fill="#6ee7b7" font-family="Nunito, Arial, sans-serif" font-weight="900" font-size="28">3.5 kg</text>
+      <text x="448" y="84" text-anchor="middle" fill="#4ade80" font-family="Nunito, Arial, sans-serif" font-weight="900" font-size="13">6 ≥ 5 → UP!</text>
+    </g>
+  </g>
+
+  <!-- Wooden Counter -->
+  <rect x="45" y="425" width="710" height="32" rx="10" fill="url(#woodCounter)" filter="url(#shadow)"/>
+  <rect x="65" y="457" width="670" height="118" rx="14" fill="#3b1d0a"/>
+  <rect x="85" y="472" width="630" height="88" rx="12" fill="#4c260e" stroke="#9a5b2c" stroke-width="2"/>
+
+  <!-- Left Item on Counter: Apple Basket on Scale -->
+  <g transform="translate(115, 342)" filter="url(#shadow)">
+    <!-- Scale Base -->
+    <rect x="12" y="56" width="136" height="34" rx="10" fill="#cbd5e1"/>
+    <rect x="32" y="64" width="96" height="20" rx="5" fill="#0f172a"/>
+    <text x="80" y="79" text-anchor="middle" fill="#4ade80" font-family="monospace" font-weight="900" font-size="14">3.462 kg</text>
+    <!-- Scale Tray & Basket -->
+    <rect x="24" y="46" width="112" height="10" rx="5" fill="#94a3b8"/>
+    <path d="M30 20 L130 20 L118 46 L42 46 Z" fill="#d97706" stroke="#92400e" stroke-width="2"/>
+    <!-- Apples -->
+    <circle cx="56" cy="18" r="16" fill="#ef4444"/><circle cx="80" cy="14" r="17" fill="#dc2626"/><circle cx="104" cy="18" r="16" fill="#ef4444"/>
+    <path d="M80 -3 Q86 -10 92 -5" stroke="#22c55e" stroke-width="4" fill="none" stroke-linecap="round"/>
+  </g>
+
+  <!-- Center Item: Price Tag & Storybook -->
+  <g transform="translate(335, 358)" filter="url(#shadow)">
+    <rect x="0" y="16" width="110" height="58" rx="10" fill="#6366f1" stroke="#c7d2fe" stroke-width="2.5"/>
+    <rect x="8" y="22" width="94" height="44" rx="6" fill="#4f46e5"/>
+    <text x="55" y="48" text-anchor="middle" fill="#fef08a" font-family="Nunito, Arial, sans-serif" font-weight="900" font-size="14">STORYBOOK</text>
+    <rect x="88" y="0" width="64" height="30" rx="8" fill="#fef08a" stroke="#d97706" stroke-width="2"/>
+    <text x="120" y="20" text-anchor="middle" fill="#78350f" font-family="Nunito, Arial, sans-serif" font-weight="900" font-size="15">$12.49</text>
+  </g>
+
+  <!-- Right Item: Lemonade Pitcher -->
+  <g transform="translate(545, 336)" filter="url(#shadow)">
+    <path d="M35 20 L105 20 L114 90 Q114 98 102 98 L38 98 Q26 98 26 90 Z" fill="#e0f2fe" fill-opacity="0.4" stroke="#bae6fd" stroke-width="3"/>
+    <path d="M32 42 L108 42 L112 88 Q112 95 102 95 L38 95 Q28 95 28 88 Z" fill="url(#lemonGrad)"/>
+    <path d="M106 30 Q130 30 130 58 Q130 80 110 80" fill="none" stroke="#bae6fd" stroke-width="6" stroke-linecap="round"/>
+    <circle cx="58" cy="64" r="10" fill="#fef9c3" stroke="#facc15" stroke-width="2"/>
+    <circle cx="84" cy="76" r="8" fill="#fef9c3" stroke="#facc15" stroke-width="2"/>
+    <rect x="34" y="68" width="72" height="22" rx="6" fill="#1e1044" stroke="#38bdf8" stroke-width="1.5"/>
+    <text x="70" y="83" text-anchor="middle" fill="#7dd3fc" font-family="monospace" font-weight="900" font-size="13">2.748 L</text>
+  </g>
+
+  <!-- Ollie the Owl on Counter Corner -->
+  <g transform="translate(650, 465)" filter="url(#shadow)">
+    <ellipse cx="45" cy="48" rx="30" ry="34" fill="#f59e0b"/>
+    <ellipse cx="45" cy="54" rx="18" ry="22" fill="#fde68a"/>
+    <circle cx="34" cy="36" r="11" fill="#ffffff" stroke="#78350f" stroke-width="2.5"/>
+    <circle cx="56" cy="36" r="11" fill="#ffffff" stroke="#78350f" stroke-width="2.5"/>
+    <circle cx="34" cy="36" r="4.5" fill="#0f172a"/><circle cx="56" cy="36" r="4.5" fill="#0f172a"/>
+    <polygon points="45,42 39,50 51,50" fill="#ea580c"/>
+    <polygon points="18,18 45,6 72,18 45,28" fill="#7c3aed" stroke="#facc15" stroke-width="2"/>
+  </g>
+</svg>
